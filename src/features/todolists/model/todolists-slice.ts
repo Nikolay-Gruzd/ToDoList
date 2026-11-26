@@ -1,6 +1,7 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
+import { createAsyncThunk } from "@reduxjs/toolkit"
 import { Todolist } from "@/features/todolists/api/todolistsApi.types.ts"
 import { todolistsApi } from "@/features/todolists/api/todolistsApi.ts"
+import { createAppSlice } from "@/common/utils"
 
 // Types //
 export type FilterValues = "all" | "active" | "completed"
@@ -9,7 +10,7 @@ export type DomainTodolist = Todolist & {
   filter: FilterValues
 }
 
-export const todolistsSlice = createSlice({
+export const todolistsSlice = createAppSlice({
   name: "todolists",
   initialState: [] as DomainTodolist[],
   selectors: {
@@ -22,14 +23,32 @@ export const todolistsSlice = createSlice({
         todolist.filter = action.payload.filter
       }
     }),
+    fetchTodolistsTC: create.asyncThunk(
+      async (_, thunkAPI) => {
+        try {
+          const todolists = await todolistsApi.getTodolists()
+          return { todolists }
+        } catch (error) {
+          return thunkAPI.rejectWithValue(null)
+        }
+      },
+      {
+        fulfilled: (state, action) => {
+          action.payload.todolists.forEach((todolist) => {
+            state.push({ ...todolist, filter: "all" })
+          })
+        },
+        rejected: (_state, _action) => {},
+      },
+    ),
   }),
   extraReducers: (builder) => {
     builder
-      .addCase(fetchTodolistsTC.fulfilled, (_state, action) => {
-        return action.payload?.todolists.map((todolist) => {
-          return { ...todolist, filter: "all" }
-        })
-      })
+      // .addCase(fetchTodolistsTC.fulfilled, (_state, action) => {
+      //   return action.payload?.todolists.map((todolist) => {
+      //     return { ...todolist, filter: "all" }
+      //   })
+      // })
       //.addCase(fetchTodolistsTC.rejected, (state, action) => {})
       .addCase(changeTodolistTitleTC.fulfilled, (state, action) => {
         const index = state.findIndex((todolist) => todolist.id === action.payload.id)
@@ -53,17 +72,17 @@ export const todolistsSlice = createSlice({
 })
 
 export const { selectTodolists } = todolistsSlice.selectors
-export const { changeTodolistFilterAC } = todolistsSlice.actions
+export const { fetchTodolistsTC, changeTodolistFilterAC } = todolistsSlice.actions
 export const todolistsReducer = todolistsSlice.reducer
 
-export const fetchTodolistsTC = createAsyncThunk(`${todolistsSlice.name}/fetchTodolistsTC`, async (_, thunkAPI) => {
-  try {
-    const todolists = await todolistsApi.getTodolists()
-    return { todolists }
-  } catch (error) {
-    return thunkAPI.rejectWithValue(null)
-  }
-})
+// export const fetchTodolistsTC = createAsyncThunk(`${todolistsSlice.name}/fetchTodolistsTC`, async (_, thunkAPI) => {
+//   try {
+//     const todolists = await todolistsApi.getTodolists()
+//     return { todolists }
+//   } catch (error) {
+//     return thunkAPI.rejectWithValue(null)
+//   }
+// })
 
 export const changeTodolistTitleTC = createAsyncThunk(
   `${todolistsSlice.name}/changeTodolistTitleTC`,
