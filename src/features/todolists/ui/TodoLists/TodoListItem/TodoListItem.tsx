@@ -1,13 +1,13 @@
-import { TodoList } from "@/app/Main.tsx"
 import { CreateItemForm } from "@/common/components"
 import { createTaskAC } from "@/features/todolists/model/tasks-slice.ts"
 import { useAppDispatch } from "@/common/hooks"
 import { TodoListTitle } from "@/features/todolists/ui/TodoLists/TodoListItem/TodoListTitle/TodoListTitle.tsx"
 import { Tasks } from "@/features/todolists/ui/TodoLists/TodoListItem/Tasks/Tasks.tsx"
 import { FilterButtons } from "@/features/todolists/ui/TodoLists/TodoListItem/FilterButtons/FilterButtons.tsx"
+import { DomainTodolist } from "@/features/todolists/model/todolists-slice.ts"
 
 type Props = {
-  todoLists: TodoList
+  todoLists: DomainTodolist
 }
 
 export const TodoListItem = ({ todoLists }: Props) => {
@@ -16,7 +16,7 @@ export const TodoListItem = ({ todoLists }: Props) => {
   const dispatch = useAppDispatch()
 
   const createTask = (title: string) => {
-    dispatch(createTaskAC({ todoListId: id, title }))
+    dispatch(createTaskAC({ todolistId: id, title }))
   }
 
   return (

@@ -44,12 +44,6 @@ export const todolistsSlice = createAppSlice({
   }),
   extraReducers: (builder) => {
     builder
-      // .addCase(fetchTodolistsTC.fulfilled, (_state, action) => {
-      //   return action.payload?.todolists.map((todolist) => {
-      //     return { ...todolist, filter: "all" }
-      //   })
-      // })
-      //.addCase(fetchTodolistsTC.rejected, (state, action) => {})
       .addCase(changeTodolistTitleTC.fulfilled, (state, action) => {
         const index = state.findIndex((todolist) => todolist.id === action.payload.id)
         if (index !== -1) {
@@ -74,15 +68,6 @@ export const todolistsSlice = createAppSlice({
 export const { selectTodolists } = todolistsSlice.selectors
 export const { fetchTodolistsTC, changeTodolistFilterAC } = todolistsSlice.actions
 export const todolistsReducer = todolistsSlice.reducer
-
-// export const fetchTodolistsTC = createAsyncThunk(`${todolistsSlice.name}/fetchTodolistsTC`, async (_, thunkAPI) => {
-//   try {
-//     const todolists = await todolistsApi.getTodolists()
-//     return { todolists }
-//   } catch (error) {
-//     return thunkAPI.rejectWithValue(null)
-//   }
-// })
 
 export const changeTodolistTitleTC = createAsyncThunk(
   `${todolistsSlice.name}/changeTodolistTitleTC`,
