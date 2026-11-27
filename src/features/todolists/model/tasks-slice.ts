@@ -71,7 +71,29 @@ export const tasksSlice = createAppSlice({
         rejected: (_state, _action) => {},
       },
     ),
-    changeTaskStatusAC: create.reducer<{ todolistId: string; taskId: string; isDone: boolean }>((state, action) => {
+    changeTaskStatusTC: create.asyncThunk(
+      async (payload: { todolistId: string; taskId: string; status: TaskStatus }, thunkAPI) => {
+        const { todolistId, taskId, status } = payload
+        try {
+          const task = await tasksApi.updateTask({ todolistId, taskId, model: { status } })
+          return { task }
+        } catch (error) {
+          thunkAPI.rejectWithValue(null)
+        }
+      },
+      {
+        fulfilled: (state, action) => {
+          if (action.payload) {
+            const task = state[action.payload.task.todolistId].find((task) => task.id === action.payload?.task.id)
+            if (task) {
+              task.status = action.payload.task.status
+            }
+          }
+        },
+        rejected: (_state, _action) => {},
+      },
+    ),
+    changeTaskStatusAC1: create.reducer<{ todolistId: string; taskId: string; isDone: boolean }>((state, action) => {
       const task = state[action.payload.todolistId].find((task) => task.id === action.payload.taskId)
       if (task) {
         task.status = action.payload.isDone ? TaskStatus.Completed : TaskStatus.New
@@ -98,5 +120,5 @@ export const tasksSlice = createAppSlice({
 })
 
 export const { selectTasks } = tasksSlice.selectors
-export const { fetchTasksTC, createTaskTC, deleteTaskTC, changeTaskStatusAC, changeTaskTitleAC } = tasksSlice.actions
+export const { fetchTasksTC, createTaskTC, deleteTaskTC, changeTaskStatusTC, changeTaskTitleAC } = tasksSlice.actions
 export const tasksReducer = tasksSlice.reducer
