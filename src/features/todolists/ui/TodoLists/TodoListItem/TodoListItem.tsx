@@ -1,5 +1,5 @@
 import { CreateItemForm } from "@/common/components"
-import { createTaskAC } from "@/features/todolists/model/tasks-slice.ts"
+import { createTaskTC } from "@/features/todolists/model/tasks-slice.ts"
 import { useAppDispatch } from "@/common/hooks"
 import { TodoListTitle } from "@/features/todolists/ui/TodoLists/TodoListItem/TodoListTitle/TodoListTitle.tsx"
 import { Tasks } from "@/features/todolists/ui/TodoLists/TodoListItem/Tasks/Tasks.tsx"
@@ -16,7 +16,7 @@ export const TodoListItem = ({ todoLists }: Props) => {
   const dispatch = useAppDispatch()
 
   const createTask = (title: string) => {
-    dispatch(createTaskAC({ todolistId: id, title }))
+    dispatch(createTaskTC({ todolistId: id, title }))
   }
 
   return (

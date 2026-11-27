@@ -1,9 +1,8 @@
 import { createTodolistTC, deleteTodolistTC } from "./todolists-slice.ts"
-import { nanoid } from "@reduxjs/toolkit"
 import { createAppSlice } from "@/common/utils"
 import { tasksApi } from "@/features/todolists/api/tasksApi.ts"
 import { DomainTask } from "@/features/todolists/api/tasksApi.types.ts"
-import { TaskPriority, TaskStatus } from "@/common/enums"
+import { TaskStatus } from "@/common/enums"
 
 export type TasksState = Record<string, DomainTask[]> // { [key: string]: Task[] }
 
@@ -38,21 +37,24 @@ export const tasksSlice = createAppSlice({
         state[action.payload.todoListId].splice(index, 1)
       }
     }),
-    createTaskAC: create.reducer<{ todolistId: string; title: string }>((state, action) => {
-      const newTask: DomainTask = {
-        title: action.payload.title,
-        todolistId: action.payload.todolistId,
-        id: nanoid(),
-        addedAt: "",
-        updatedAt: "",
-        deadline: "",
-        order: 0,
-        priority: TaskPriority.Low,
-        status: TaskStatus.New,
-        startDate: null,
-      }
-      state[action.payload.todolistId].unshift(newTask)
-    }),
+    createTaskTC: create.asyncThunk(
+      async (payload: { todolistId: string; title: string }, thunkAPI) => {
+        try {
+          const task = await tasksApi.createTask(payload)
+          return { task }
+        } catch (error) {
+          thunkAPI.rejectWithValue(null)
+        }
+      },
+      {
+        fulfilled: (state, action) => {
+          if (action.payload) {
+            state[action.payload.task.todolistId].unshift(action.payload.task)
+          }
+        },
+        rejected: (_state, _action) => {},
+      },
+    ),
     changeTaskStatusAC: create.reducer<{ todoListId: string; taskId: string; isDone: boolean }>((state, action) => {
       const task = state[action.payload.todoListId].find((task) => task.id === action.payload.taskId)
       if (task) {
@@ -80,5 +82,5 @@ export const tasksSlice = createAppSlice({
 })
 
 export const { selectTasks } = tasksSlice.selectors
-export const { fetchTasksTC, createTaskAC, deleteTaskAC, changeTaskStatusAC, changeTaskTitleAC } = tasksSlice.actions
+export const { fetchTasksTC, createTaskTC, deleteTaskAC, changeTaskStatusAC, changeTaskTitleAC } = tasksSlice.actions
 export const tasksReducer = tasksSlice.reducer
