@@ -37,7 +37,7 @@ export const Tasks = ({ todoLists }: Props) => {
       ) : (
         <List>
           {filteredTasks?.map((task) => (
-            <TaskItem key={task.id} task={task} todoListId={id} />
+            <TaskItem key={task.id} task={task} todolistId={id} />
           ))}
         </List>
       )}

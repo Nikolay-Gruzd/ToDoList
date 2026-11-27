@@ -1,5 +1,5 @@
 import { useAppDispatch } from "@/common/hooks"
-import { changeTaskStatusAC, changeTaskTitleAC, deleteTaskAC } from "@/features/todolists/model/tasks-slice.ts"
+import { changeTaskStatusAC, changeTaskTitleAC, deleteTaskTC } from "@/features/todolists/model/tasks-slice.ts"
 import { ChangeEvent } from "react"
 import ListItem from "@mui/material/ListItem"
 import Checkbox from "@mui/material/Checkbox"
@@ -12,21 +12,21 @@ import { TaskStatus } from "@/common/enums"
 
 type Props = {
   task: DomainTask
-  todoListId: string
+  todolistId: string
 }
 
-export const TaskItem = ({ task, todoListId }: Props) => {
+export const TaskItem = ({ task, todolistId }: Props) => {
   const dispatch = useAppDispatch()
 
   const deleteTask = () => {
-    dispatch(deleteTaskAC({ todoListId, taskId: task.id }))
+    dispatch(deleteTaskTC({ todolistId, taskId: task.id }))
   }
   const changeTaskStatus = (e: ChangeEvent<HTMLInputElement>) => {
     const newStatusValue = e.currentTarget.checked
-    dispatch(changeTaskStatusAC({ todoListId, taskId: task.id, isDone: newStatusValue }))
+    dispatch(changeTaskStatusAC({ todolistId, taskId: task.id, isDone: newStatusValue }))
   }
   const changeTaskTitle = (title: string) => {
-    dispatch(changeTaskTitleAC({ todoListId, taskId: task.id, title }))
+    dispatch(changeTaskTitleAC({ todolistId, taskId: task.id, title }))
   }
 
   const isTaskCompleted = task.status === TaskStatus.Completed
