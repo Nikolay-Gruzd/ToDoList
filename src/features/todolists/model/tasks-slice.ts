@@ -3,6 +3,7 @@ import { createAppSlice } from "@/common/utils"
 import { tasksApi } from "@/features/todolists/api/tasksApi.ts"
 import { DomainTask } from "@/features/todolists/api/tasksApi.types.ts"
 import { TaskStatus } from "@/common/enums"
+import { setAppStatusAC } from "@/app/app-slice.ts"
 
 export type TasksState = Record<string, DomainTask[]> // { [key: string]: Task[] }
 
@@ -14,12 +15,15 @@ export const tasksSlice = createAppSlice({
   },
   reducers: (create) => ({
     fetchTasksTC: create.asyncThunk(
-      async (todolistId: string, thunkApi) => {
+      async (todolistId: string, thunkAPI) => {
         try {
+          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
           const tasks = await tasksApi.getTasks(todolistId)
+          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
           return { todolistId, tasks }
         } catch (error) {
-          thunkApi.rejectWithValue(null)
+          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
+          thunkAPI.rejectWithValue(null)
         }
       },
       {
@@ -34,9 +38,12 @@ export const tasksSlice = createAppSlice({
     deleteTaskTC: create.asyncThunk(
       async (payload: { todolistId: string; taskId: string }, thunkAPI) => {
         try {
+          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
           await tasksApi.deleteTask(payload)
+          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
           return payload
         } catch (error) {
+          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
           thunkAPI.rejectWithValue(null)
         }
       },
@@ -56,9 +63,12 @@ export const tasksSlice = createAppSlice({
     createTaskTC: create.asyncThunk(
       async (payload: { todolistId: string; title: string }, thunkAPI) => {
         try {
+          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
           const task = await tasksApi.createTask(payload)
+          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
         } catch (error) {
+          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
           thunkAPI.rejectWithValue(null)
         }
       },
