@@ -5,13 +5,15 @@ import MenuIcon from "@mui/icons-material/Menu"
 import { NavButton } from "@/common/components"
 import Switch from "@mui/material/Switch"
 import AppBar from "@mui/material/AppBar"
-import { changeThemeModeAC, selectChangeThemeMode } from "@/app/app-slice.ts"
+import { changeThemeModeAC, selectChangeThemeMode, selectStatus } from "@/app/app-slice.ts"
 import { useAppDispatch, useAppSelector } from "@/common/hooks"
 import { getTheme } from "@/common/theme"
 import { containerSx } from "@/common/styles"
+import LinearProgress from "@mui/material/LinearProgress"
 
 export const Header = () => {
   const themeMode = useAppSelector(selectChangeThemeMode)
+  const status = useAppSelector(selectStatus)
 
   const dispatch = useAppDispatch()
 
@@ -37,6 +39,7 @@ export const Header = () => {
           </div>
         </Container>
       </Toolbar>
+      {status === "loading" && <LinearProgress />}
     </AppBar>
   )
 }

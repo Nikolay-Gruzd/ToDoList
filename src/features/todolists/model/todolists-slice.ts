@@ -2,6 +2,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit"
 import { Todolist } from "@/features/todolists/api/todolistsApi.types.ts"
 import { todolistsApi } from "@/features/todolists/api/todolistsApi.ts"
 import { createAppSlice } from "@/common/utils"
+import { setAppStatusAC } from "@/app/app-slice.ts"
 
 // Types //
 export type FilterValues = "all" | "active" | "completed"
@@ -26,9 +27,12 @@ export const todolistsSlice = createAppSlice({
     fetchTodolistsTC: create.asyncThunk(
       async (_, thunkAPI) => {
         try {
+          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
           const todolists = await todolistsApi.getTodolists()
+          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
           return { todolists }
         } catch (error) {
+          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
           return thunkAPI.rejectWithValue(null)
         }
       },
