@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from "react"
+import { ChangeEvent, KeyboardEvent, useState } from "react"
 import TextField from "@mui/material/TextField"
 
 type Props = {
@@ -20,6 +20,9 @@ export const EditableSpan = ({ value, onChange }: Props) => {
     setIsEditMode(false)
     onChange(title)
   }
+  const turnOffEditModeOnEnterHandler = (e: KeyboardEvent<HTMLInputElement>) => {
+    e.key === "Enter" ? turnOffEditMode() : null
+  }
 
   return (
     <>
@@ -30,6 +33,7 @@ export const EditableSpan = ({ value, onChange }: Props) => {
           size="small"
           onBlur={turnOffEditMode}
           onChange={changeTitleHandler}
+          onKeyDown={turnOffEditModeOnEnterHandler}
           autoFocus
         />
       ) : (

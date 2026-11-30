@@ -1,8 +1,7 @@
 import { createTodolistTC, deleteTodolistTC } from "./todolists-slice.ts"
 import { createAppSlice } from "@/common/utils"
 import { tasksApi } from "@/features/todolists/api/tasksApi.ts"
-import { DomainTask } from "@/features/todolists/api/tasksApi.types.ts"
-import { TaskStatus } from "@/common/enums"
+import { DomainTask, UpdateTaskModel } from "@/features/todolists/api/tasksApi.types.ts"
 import { setAppStatusAC } from "@/app/app-slice.ts"
 
 export type TasksState = Record<string, DomainTask[]> // { [key: string]: Task[] }
@@ -81,34 +80,27 @@ export const tasksSlice = createAppSlice({
         rejected: (_state, _action) => {},
       },
     ),
-    changeTaskStatusTC: create.asyncThunk(
-      async (payload: { todolistId: string; taskId: string; status: TaskStatus }, thunkAPI) => {
-        const { todolistId, taskId, status } = payload
+    updateTaskTC: create.asyncThunk(
+      async (payload: { todolistId: string; taskId: string; domainModel: UpdateTaskModel }, thunkAPI) => {
+        const { todolistId, taskId, domainModel } = payload
         try {
-          const task = await tasksApi.updateTask({ todolistId, taskId, model: { status } })
+          const task = await tasksApi.updateTask({ todolistId, taskId, model: domainModel })
           return { task }
         } catch (error) {
-          thunkAPI.rejectWithValue(null)
+          return thunkAPI.rejectWithValue(null)
         }
       },
       {
         fulfilled: (state, action) => {
-          if (action.payload) {
-            const task = state[action.payload.task.todolistId].find((task) => task.id === action.payload?.task.id)
-            if (task) {
-              task.status = action.payload.task.status
-            }
+          const task = state[action.payload.task.todolistId].find((task) => task.id === action.payload.task.id)
+          if (task) {
+            task.title = action.payload.task.title
+            task.status = action.payload.task.status
           }
         },
         rejected: (_state, _action) => {},
       },
     ),
-    changeTaskTitleAC: create.reducer<{ todolistId: string; taskId: string; title: string }>((state, action) => {
-      const task = state[action.payload.todolistId].find((task) => task.id === action.payload.taskId)
-      if (task) {
-        task.title = action.payload.title
-      }
-    }),
   }),
   extraReducers: (builder) => {
     builder
@@ -124,5 +116,5 @@ export const tasksSlice = createAppSlice({
 })
 
 export const { selectTasks } = tasksSlice.selectors
-export const { fetchTasksTC, createTaskTC, deleteTaskTC, changeTaskStatusTC, changeTaskTitleAC } = tasksSlice.actions
+export const { fetchTasksTC, createTaskTC, deleteTaskTC, updateTaskTC } = tasksSlice.actions
 export const tasksReducer = tasksSlice.reducer
