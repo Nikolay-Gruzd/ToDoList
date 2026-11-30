@@ -1,4 +1,3 @@
-import { createAsyncThunk } from "@reduxjs/toolkit"
 import { Todolist } from "@/features/todolists/api/todolistsApi.types.ts"
 import { todolistsApi } from "@/features/todolists/api/todolistsApi.ts"
 import { createAppSlice } from "@/common/utils"
@@ -45,65 +44,63 @@ export const todolistsSlice = createAppSlice({
         rejected: (_state, _action) => {},
       },
     ),
+    changeTodolistTitleTC: create.asyncThunk(
+      async (payload: { id: string; title: string }, thunkApi) => {
+        try {
+          await todolistsApi.changeTodolistTitle(payload)
+          return payload
+        } catch (error) {
+          return thunkApi.rejectWithValue(null)
+        }
+      },
+      {
+        fulfilled: (state, action) => {
+          const index = state.findIndex((todolist) => todolist.id === action.payload.id)
+          if (index !== -1) {
+            state[index].title = action.payload.title
+          }
+        },
+        rejected: (_state, _action) => {},
+      },
+    ),
+    createTodolistTC: create.asyncThunk(
+      async (payload: { title: string }, thunkAPI) => {
+        try {
+          return await todolistsApi.createTodolist(payload.title)
+        } catch (error) {
+          return thunkAPI.rejectWithValue(null)
+        }
+      },
+      {
+        fulfilled: (state, action) => {
+          state.unshift({ ...action.payload, filter: "all" })
+        },
+        rejected: (_state, _action) => {},
+      },
+    ),
+    deleteTodolistTC: create.asyncThunk(
+      async (payload: { id: string }, thunkAPI) => {
+        try {
+          await todolistsApi.deleteTodolist(payload.id)
+          return payload
+        } catch (error) {
+          return thunkAPI.rejectWithValue(null)
+        }
+      },
+      {
+        fulfilled: (state, action) => {
+          const index = state.findIndex((todolist) => todolist.id === action.payload.id)
+          if (index !== -1) {
+            state.splice(index, 1)
+          }
+        },
+        rejected: (_state, _action) => {},
+      },
+    ),
   }),
-  extraReducers: (builder) => {
-    builder
-      .addCase(changeTodolistTitleTC.fulfilled, (state, action) => {
-        const index = state.findIndex((todolist) => todolist.id === action.payload.id)
-        if (index !== -1) {
-          state[index].title = action.payload.title
-        }
-      })
-      //.addCase(changeTodolistTitleTC.rejected, (state, action) => {})
-      .addCase(createTodolistTC.fulfilled, (state, action) => {
-        state.unshift({ ...action.payload, filter: "all" })
-      })
-      //.addCase(createTodolistTC.rejected, (state, action) => {})
-      .addCase(deleteTodolistTC.fulfilled, (state, action) => {
-        const index = state.findIndex((todolist) => todolist.id === action.payload.id)
-        if (index !== -1) {
-          state.splice(index, 1)
-        }
-      })
-    //.addCase(deleteTodolistTC.rejected, (state, action) => {})
-  },
 })
 
 export const { selectTodolists } = todolistsSlice.selectors
-export const { fetchTodolistsTC, changeTodolistFilterAC } = todolistsSlice.actions
+export const { createTodolistTC, deleteTodolistTC, changeTodolistTitleTC, fetchTodolistsTC, changeTodolistFilterAC } =
+  todolistsSlice.actions
 export const todolistsReducer = todolistsSlice.reducer
-
-export const changeTodolistTitleTC = createAsyncThunk(
-  `${todolistsSlice.name}/changeTodolistTitleTC`,
-  async (payload: { id: string; title: string }, thunkApi) => {
-    try {
-      await todolistsApi.changeTodolistTitle(payload)
-      return payload
-    } catch (error) {
-      return thunkApi.rejectWithValue(null)
-    }
-  },
-)
-
-export const createTodolistTC = createAsyncThunk(
-  `${todolistsSlice.name}/createTodolistTC`,
-  async (title: string, thunkApi) => {
-    try {
-      return await todolistsApi.createTodolist(title)
-    } catch (error) {
-      return thunkApi.rejectWithValue(null)
-    }
-  },
-)
-
-export const deleteTodolistTC = createAsyncThunk(
-  `${todolistsSlice.name}/deleteTodolistTC`,
-  async (payload: { id: string }, thunkApi) => {
-    try {
-      await todolistsApi.deleteTodolist(payload.id)
-      return payload
-    } catch (error) {
-      return thunkApi.rejectWithValue(null)
-    }
-  },
-)
