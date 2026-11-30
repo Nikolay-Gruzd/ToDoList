@@ -84,9 +84,12 @@ export const tasksSlice = createAppSlice({
       async (payload: { todolistId: string; taskId: string; domainModel: UpdateTaskModel }, thunkAPI) => {
         const { todolistId, taskId, domainModel } = payload
         try {
+          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
           const task = await tasksApi.updateTask({ todolistId, taskId, model: domainModel })
+          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
         } catch (error) {
+          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
           return thunkAPI.rejectWithValue(null)
         }
       },
