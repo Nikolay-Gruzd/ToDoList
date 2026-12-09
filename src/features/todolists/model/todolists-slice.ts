@@ -2,12 +2,14 @@ import { Todolist } from "@/features/todolists/api/todolistsApi.types.ts"
 import { todolistsApi } from "@/features/todolists/api/todolistsApi.ts"
 import { createAppSlice } from "@/common/utils"
 import { setAppStatusAC } from "@/app/app-slice.ts"
+import { RequestStatus } from "@/common/types"
 
 // Types //
 export type FilterValues = "all" | "active" | "completed"
 
 export type DomainTodolist = Todolist & {
   filter: FilterValues
+  entityStatus: RequestStatus
 }
 
 export const todolistsSlice = createAppSlice({
@@ -21,6 +23,12 @@ export const todolistsSlice = createAppSlice({
       const todolist = state.find((todolist) => todolist.id === action.payload.id)
       if (todolist) {
         todolist.filter = action.payload.filter
+      }
+    }),
+    changeTodolistStatusAC: create.reducer<{ id: string; entityStatus: RequestStatus }>((state, action) => {
+      const todolist = state.find((todolist) => todolist.id === action.payload.id)
+      if (todolist) {
+        todolist.entityStatus = action.payload.entityStatus
       }
     }),
     fetchTodolistsTC: create.asyncThunk(
@@ -38,7 +46,7 @@ export const todolistsSlice = createAppSlice({
       {
         fulfilled: (state, action) => {
           action.payload.todolists.forEach((todolist) => {
-            state.push({ ...todolist, filter: "all" })
+            state.push({ ...todolist, filter: "all", entityStatus: "idle" })
           })
         },
         rejected: (_state, _action) => {},
@@ -80,7 +88,7 @@ export const todolistsSlice = createAppSlice({
       },
       {
         fulfilled: (state, action) => {
-          state.unshift({ ...action.payload, filter: "all" })
+          state.unshift({ ...action.payload, filter: "all", entityStatus: "idle" })
         },
         rejected: (_state, _action) => {},
       },
@@ -111,6 +119,12 @@ export const todolistsSlice = createAppSlice({
 })
 
 export const { selectTodolists } = todolistsSlice.selectors
-export const { createTodolistTC, deleteTodolistTC, changeTodolistTitleTC, fetchTodolistsTC, changeTodolistFilterAC } =
-  todolistsSlice.actions
+export const {
+  createTodolistTC,
+  deleteTodolistTC,
+  changeTodolistTitleTC,
+  fetchTodolistsTC,
+  changeTodolistFilterAC,
+  changeTodolistStatusAC,
+} = todolistsSlice.actions
 export const todolistsReducer = todolistsSlice.reducer
