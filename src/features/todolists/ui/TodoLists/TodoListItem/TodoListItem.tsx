@@ -11,7 +11,7 @@ type Props = {
 }
 
 export const TodoListItem = ({ todoLists }: Props) => {
-  const { id } = todoLists
+  const { id, entityStatus } = todoLists
 
   const dispatch = useAppDispatch()
 
@@ -22,7 +22,7 @@ export const TodoListItem = ({ todoLists }: Props) => {
   return (
     <div>
       <TodoListTitle todoLists={todoLists} />
-      <CreateItemForm onCreateItem={createTask} />
+      <CreateItemForm onCreateItem={createTask} disabled={entityStatus === "loading"} />
       <Tasks todoLists={todoLists} />
       <FilterButtons todoLists={todoLists} />
     </div>
