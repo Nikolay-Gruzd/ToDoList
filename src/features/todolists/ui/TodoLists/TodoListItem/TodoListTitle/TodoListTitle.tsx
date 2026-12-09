@@ -10,7 +10,7 @@ type Props = {
 }
 
 export const TodoListTitle = ({ todoLists }: Props) => {
-  const { id, title } = todoLists
+  const { id, title, entityStatus } = todoLists
 
   const dispatch = useAppDispatch()
 
@@ -26,7 +26,7 @@ export const TodoListTitle = ({ todoLists }: Props) => {
       <h3>
         <EditableSpan value={title} onChange={changeTodoListTitle} />
       </h3>
-      <IconButton onClick={deleteTodoList} aria-label="delete" size="small">
+      <IconButton onClick={deleteTodoList} disabled={entityStatus === "loading"} aria-label="delete" size="small">
         <DeleteIcon fontSize="inherit" />
       </IconButton>
     </div>
