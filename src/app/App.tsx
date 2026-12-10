@@ -1,7 +1,7 @@
 import "./App.css"
 import { ThemeProvider } from "@mui/material/styles"
 import CssBaseline from "@mui/material/CssBaseline"
-import { Header } from "@/common/components"
+import { ErrorSnackbar, Header } from "@/common/components"
 import { getTheme } from "@/common/theme"
 import { Main } from "@/app/Main.tsx"
 import { useAppSelector } from "@/common/hooks"
@@ -19,6 +19,7 @@ export const App = () => {
         <CssBaseline />
         <Header />
         <Main />
+        <ErrorSnackbar />
       </div>
     </ThemeProvider>
   )
