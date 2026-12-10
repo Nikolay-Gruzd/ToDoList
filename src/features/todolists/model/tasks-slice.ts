@@ -2,7 +2,7 @@ import { createTodolistTC, deleteTodolistTC } from "./todolists-slice.ts"
 import { createAppSlice } from "@/common/utils"
 import { tasksApi } from "@/features/todolists/api/tasksApi.ts"
 import { DomainTask, UpdateTaskModel } from "@/features/todolists/api/tasksApi.types.ts"
-import { setAppStatusAC } from "@/app/app-slice.ts"
+import { setAppErrorAC, setAppStatusAC } from "@/app/app-slice.ts"
 
 export type TasksState = Record<string, DomainTask[]> // { [key: string]: Task[] }
 
@@ -61,14 +61,16 @@ export const tasksSlice = createAppSlice({
     ),
     createTaskTC: create.asyncThunk(
       async (payload: { todolistId: string; title: string }, thunkAPI) => {
+        const { dispatch, rejectWithValue } = thunkAPI
         try {
-          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
+          dispatch(setAppStatusAC({ status: "loading" }))
           const task = await tasksApi.createTask(payload)
-          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
+          dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
-        } catch (error) {
-          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
-          thunkAPI.rejectWithValue(null)
+        } catch (error: any) {
+          dispatch(setAppErrorAC({ error: error.response?.data?.errors?.[0]?.detail }))
+          dispatch(setAppStatusAC({ status: "failed" }))
+          rejectWithValue(null)
         }
       },
       {
