@@ -2,7 +2,7 @@ import { setAppErrorAC, setAppStatusAC } from "@/app/app-slice.ts"
 import { Dispatch } from "@reduxjs/toolkit"
 import axios from "axios"
 
-export const HandleServerError = (error: unknown, dispatch: Dispatch) => {
+export const handleServerError = (error: unknown, dispatch: Dispatch) => {
   let errorMessage
 
   if (axios.isAxiosError(error)) {

@@ -1,2 +1,2 @@
 export { createAppSlice } from "./createAppSlice"
-export { HandleServerError } from "./handleServerError"
+export { handleServerError } from "./handleServerError"
