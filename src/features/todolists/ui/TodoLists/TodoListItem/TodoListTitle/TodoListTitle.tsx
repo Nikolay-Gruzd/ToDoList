@@ -6,11 +6,11 @@ import { useAppDispatch } from "@/common/hooks"
 import s from "./TodolistTitle.module.css"
 
 type Props = {
-  todoLists: DomainTodolist
+  todolists: DomainTodolist
 }
 
-export const TodoListTitle = ({ todoLists }: Props) => {
-  const { id, title, entityStatus } = todoLists
+export const TodoListTitle = ({ todolists }: Props) => {
+  const { id, title, entityStatus } = todolists
 
   const dispatch = useAppDispatch()
 

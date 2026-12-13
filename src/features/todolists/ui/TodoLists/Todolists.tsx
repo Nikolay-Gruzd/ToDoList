@@ -19,7 +19,7 @@ export const Todolists = () => {
         return (
           <Grid key={todolist.id}>
             <Paper sx={{ p: "0 20px 20px 20px" }}>
-              <TodoListItem todoLists={todolist} />
+              <TodoListItem todolists={todolist} />
             </Paper>
           </Grid>
         )

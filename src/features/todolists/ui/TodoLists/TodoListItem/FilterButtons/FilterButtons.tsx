@@ -5,11 +5,11 @@ import { useAppDispatch } from "@/common/hooks"
 import { containerSx } from "@/common/styles"
 
 type Props = {
-  todoLists: DomainTodolist
+  todolists: DomainTodolist
 }
 
-export const FilterButtons = ({ todoLists }: Props) => {
-  const { id, filter } = todoLists
+export const FilterButtons = ({ todolists }: Props) => {
+  const { id, filter } = todolists
 
   const dispatch = useAppDispatch()
 

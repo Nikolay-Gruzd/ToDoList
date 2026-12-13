@@ -7,11 +7,11 @@ import { FilterButtons } from "@/features/todolists/ui/TodoLists/TodoListItem/Fi
 import { DomainTodolist } from "@/features/todolists/model/todolists-slice.ts"
 
 type Props = {
-  todoLists: DomainTodolist
+  todolists: DomainTodolist
 }
 
-export const TodoListItem = ({ todoLists }: Props) => {
-  const { id, entityStatus } = todoLists
+export const TodoListItem = ({ todolists }: Props) => {
+  const { id, entityStatus } = todolists
 
   const dispatch = useAppDispatch()
 
@@ -21,10 +21,10 @@ export const TodoListItem = ({ todoLists }: Props) => {
 
   return (
     <div>
-      <TodoListTitle todoLists={todoLists} />
+      <TodoListTitle todolists={todolists} />
       <CreateItemForm onCreateItem={createTask} disabled={entityStatus === "loading"} />
-      <Tasks todoLists={todoLists} />
-      <FilterButtons todoLists={todoLists} />
+      <Tasks todolists={todolists} />
+      <FilterButtons todolists={todolists} />
     </div>
   )
 }
