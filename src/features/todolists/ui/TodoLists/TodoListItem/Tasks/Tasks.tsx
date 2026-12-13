@@ -7,11 +7,11 @@ import { useEffect } from "react"
 import { TaskStatus } from "@/common/enums"
 
 type Props = {
-  todoLists: DomainTodolist
+  todolists: DomainTodolist
 }
 
-export const Tasks = ({ todoLists }: Props) => {
-  const { id, filter } = todoLists
+export const Tasks = ({ todolists }: Props) => {
+  const { id, filter } = todolists
 
   const tasks = useAppSelector(selectTasks)
 
@@ -37,7 +37,7 @@ export const Tasks = ({ todoLists }: Props) => {
       ) : (
         <List>
           {filteredTasks?.map((task) => (
-            <TaskItem key={task.id} task={task} todolistId={id} />
+            <TaskItem key={task.id} task={task} todolistId={id} todolists={todolists} />
           ))}
         </List>
       )}

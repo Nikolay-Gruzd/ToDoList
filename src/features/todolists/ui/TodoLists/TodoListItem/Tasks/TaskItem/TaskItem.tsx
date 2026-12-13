@@ -9,13 +9,16 @@ import DeleteIcon from "@mui/icons-material/Delete"
 import { getListItemSx } from "@/features/todolists/ui/TodoLists/TodoListItem/Tasks/TaskItem/TaskItem.styles.ts"
 import { DomainTask } from "@/features/todolists/api/tasksApi.types.ts"
 import { TaskStatus } from "@/common/enums"
+import { DomainTodolist } from "@/features/todolists/model/todolists-slice.ts"
 
 type Props = {
   task: DomainTask
   todolistId: string
+  todolists: DomainTodolist
 }
 
-export const TaskItem = ({ task, todolistId }: Props) => {
+export const TaskItem = ({ task, todolistId, todolists }: Props) => {
+  const disabled = todolists.entityStatus === "loading"
   const dispatch = useAppDispatch()
 
   const deleteTask = () => {
@@ -46,10 +49,10 @@ export const TaskItem = ({ task, todolistId }: Props) => {
   return (
     <ListItem sx={getListItemSx(isTaskCompleted)}>
       <div>
-        <Checkbox checked={isTaskCompleted} onChange={changeTaskStatus} />
-        <EditableSpan value={task.title} onChange={changeTaskTitle} />
+        <Checkbox checked={isTaskCompleted} onChange={changeTaskStatus} disabled={disabled} />
+        <EditableSpan value={task.title} onChange={changeTaskTitle} disabled={disabled} />
       </div>
-      <IconButton onClick={deleteTask} aria-label="delete" size="small">
+      <IconButton onClick={deleteTask} aria-label="delete" size="small" disabled={disabled}>
         <DeleteIcon fontSize="inherit" />
       </IconButton>
     </ListItem>
