@@ -4,9 +4,10 @@ import TextField from "@mui/material/TextField"
 type Props = {
   value: string
   onChange: (title: string) => void
+  disabled?: boolean
 }
 
-export const EditableSpan = ({ value, onChange }: Props) => {
+export const EditableSpan = ({ value, onChange, disabled }: Props) => {
   const [isEditMode, setIsEditMode] = useState<boolean>(false)
   const [title, setTitle] = useState(value)
 
@@ -26,7 +27,7 @@ export const EditableSpan = ({ value, onChange }: Props) => {
 
   return (
     <>
-      {isEditMode ? (
+      {isEditMode && !disabled ? (
         <TextField
           variant="outlined"
           value={title}

@@ -24,7 +24,7 @@ export const TodoListTitle = ({ todoLists }: Props) => {
   return (
     <div className={s.container}>
       <h3>
-        <EditableSpan value={title} onChange={changeTodoListTitle} />
+        <EditableSpan value={title} onChange={changeTodoListTitle} disabled={entityStatus === "loading"} />
       </h3>
       <IconButton onClick={deleteTodoList} disabled={entityStatus === "loading"} aria-label="delete" size="small">
         <DeleteIcon fontSize="inherit" />
