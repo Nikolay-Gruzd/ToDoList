@@ -1,6 +1,6 @@
 import { Todolist } from "@/features/todolists/api/todolistsApi.types.ts"
 import { todolistsApi } from "@/features/todolists/api/todolistsApi.ts"
-import { createAppSlice } from "@/common/utils"
+import { createAppSlice, handleServerError } from "@/common/utils"
 import { setAppStatusAC } from "@/app/app-slice.ts"
 import { RequestStatus } from "@/common/types"
 
@@ -33,14 +33,16 @@ export const todolistsSlice = createAppSlice({
     }),
     fetchTodolistsTC: create.asyncThunk(
       async (_, thunkAPI) => {
+        const { dispatch, rejectWithValue } = thunkAPI
         try {
-          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
+          dispatch(setAppStatusAC({ status: "loading" }))
           const todolists = await todolistsApi.getTodolists()
-          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
+          dispatch(setAppStatusAC({ status: "succeeded" }))
           return { todolists }
         } catch (error) {
-          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
-          return thunkAPI.rejectWithValue(null)
+          dispatch(setAppStatusAC({ status: "failed" }))
+          handleServerError(error, dispatch)
+          return rejectWithValue(null)
         }
       },
       {
@@ -54,14 +56,16 @@ export const todolistsSlice = createAppSlice({
     ),
     changeTodolistTitleTC: create.asyncThunk(
       async (payload: { id: string; title: string }, thunkAPI) => {
+        const { dispatch, rejectWithValue } = thunkAPI
         try {
-          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
+          dispatch(setAppStatusAC({ status: "loading" }))
           await todolistsApi.changeTodolistTitle(payload)
-          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
+          dispatch(setAppStatusAC({ status: "succeeded" }))
           return payload
         } catch (error) {
-          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
-          return thunkAPI.rejectWithValue(null)
+          dispatch(setAppStatusAC({ status: "failed" }))
+          handleServerError(error, dispatch)
+          return rejectWithValue(null)
         }
       },
       {
@@ -76,14 +80,16 @@ export const todolistsSlice = createAppSlice({
     ),
     createTodolistTC: create.asyncThunk(
       async (payload: { title: string }, thunkAPI) => {
+        const { dispatch, rejectWithValue } = thunkAPI
         try {
-          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
+          dispatch(setAppStatusAC({ status: "loading" }))
           const todolist = await todolistsApi.createTodolist(payload.title)
-          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
+          dispatch(setAppStatusAC({ status: "succeeded" }))
           return todolist
         } catch (error) {
-          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
-          return thunkAPI.rejectWithValue(null)
+          dispatch(setAppStatusAC({ status: "failed" }))
+          handleServerError(error, dispatch)
+          return rejectWithValue(null)
         }
       },
       {
@@ -105,6 +111,7 @@ export const todolistsSlice = createAppSlice({
         } catch (error) {
           dispatch(setAppStatusAC({ status: "failed" }))
           dispatch(changeTodolistStatusAC({ id: payload.id, entityStatus: "failed" }))
+          handleServerError(error, dispatch)
           return rejectWithValue(null)
         }
       },
