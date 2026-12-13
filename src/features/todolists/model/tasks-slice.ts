@@ -1,8 +1,8 @@
 import { createTodolistTC, deleteTodolistTC } from "./todolists-slice.ts"
-import { createAppSlice } from "@/common/utils"
+import { createAppSlice, HandleServerError } from "@/common/utils"
 import { tasksApi } from "@/features/todolists/api/tasksApi.ts"
 import { DomainTask, UpdateTaskModel } from "@/features/todolists/api/tasksApi.types.ts"
-import { setAppErrorAC, setAppStatusAC } from "@/app/app-slice.ts"
+import { setAppStatusAC } from "@/app/app-slice.ts"
 
 export type TasksState = Record<string, DomainTask[]> // { [key: string]: Task[] }
 
@@ -44,8 +44,7 @@ export const tasksSlice = createAppSlice({
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return payload
         } catch (error: any) {
-          dispatch(setAppErrorAC({ error: error.response?.data?.errors?.[0]?.detail || error.message }))
-          dispatch(setAppStatusAC({ status: "failed" }))
+          HandleServerError(error, dispatch)
           rejectWithValue(null)
         }
       },
@@ -71,8 +70,7 @@ export const tasksSlice = createAppSlice({
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
         } catch (error: any) {
-          dispatch(setAppErrorAC({ error: error.response?.data?.errors?.[0]?.detail || error.message }))
-          dispatch(setAppStatusAC({ status: "failed" }))
+          HandleServerError(error, dispatch)
           rejectWithValue(null)
         }
       },
@@ -95,8 +93,7 @@ export const tasksSlice = createAppSlice({
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
         } catch (error: any) {
-          dispatch(setAppErrorAC({ error: error.response?.data?.errors?.[0]?.detail || error.message }))
-          dispatch(setAppStatusAC({ status: "failed" }))
+          HandleServerError(error, dispatch)
           return rejectWithValue(null)
         }
       },
