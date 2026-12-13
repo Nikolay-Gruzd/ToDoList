@@ -1,4 +1,4 @@
-const getFirstElement = <T>(array: T): T => {
+const getFirstElement = <T>(array: T[]): T => {
   // code
   return array[0]
 }
