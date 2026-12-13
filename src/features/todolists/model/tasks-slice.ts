@@ -15,14 +15,15 @@ export const tasksSlice = createAppSlice({
   reducers: (create) => ({
     fetchTasksTC: create.asyncThunk(
       async (todolistId: string, thunkAPI) => {
+        const { dispatch, rejectWithValue } = thunkAPI
         try {
-          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
+          dispatch(setAppStatusAC({ status: "loading" }))
           const tasks = await tasksApi.getTasks(todolistId)
-          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
+          dispatch(setAppStatusAC({ status: "succeeded" }))
           return { todolistId, tasks }
         } catch (error) {
-          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
-          thunkAPI.rejectWithValue(null)
+          dispatch(setAppStatusAC({ status: "failed" }))
+          rejectWithValue(null)
         }
       },
       {
@@ -36,14 +37,16 @@ export const tasksSlice = createAppSlice({
     ),
     deleteTaskTC: create.asyncThunk(
       async (payload: { todolistId: string; taskId: string }, thunkAPI) => {
+        const { dispatch, rejectWithValue } = thunkAPI
         try {
-          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
+          dispatch(setAppStatusAC({ status: "loading" }))
           await tasksApi.deleteTask(payload)
-          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
+          dispatch(setAppStatusAC({ status: "succeeded" }))
           return payload
-        } catch (error) {
-          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
-          thunkAPI.rejectWithValue(null)
+        } catch (error: any) {
+          dispatch(setAppErrorAC({ error: error.response?.data?.errors?.[0]?.detail || error.message }))
+          dispatch(setAppStatusAC({ status: "failed" }))
+          rejectWithValue(null)
         }
       },
       {
@@ -85,14 +88,16 @@ export const tasksSlice = createAppSlice({
     updateTaskTC: create.asyncThunk(
       async (payload: { todolistId: string; taskId: string; domainModel: UpdateTaskModel }, thunkAPI) => {
         const { todolistId, taskId, domainModel } = payload
+        const { dispatch, rejectWithValue } = thunkAPI
         try {
-          thunkAPI.dispatch(setAppStatusAC({ status: "loading" }))
+          dispatch(setAppStatusAC({ status: "loading" }))
           const task = await tasksApi.updateTask({ todolistId, taskId, model: domainModel })
-          thunkAPI.dispatch(setAppStatusAC({ status: "succeeded" }))
+          dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
-        } catch (error) {
-          thunkAPI.dispatch(setAppStatusAC({ status: "failed" }))
-          return thunkAPI.rejectWithValue(null)
+        } catch (error: any) {
+          dispatch(setAppErrorAC({ error: error.response?.data?.errors?.[0]?.detail || error.message }))
+          dispatch(setAppStatusAC({ status: "failed" }))
+          return rejectWithValue(null)
         }
       },
       {
