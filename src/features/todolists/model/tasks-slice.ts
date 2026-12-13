@@ -68,7 +68,7 @@ export const tasksSlice = createAppSlice({
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
         } catch (error: any) {
-          dispatch(setAppErrorAC({ error: error.response?.data?.errors?.[0]?.detail }))
+          dispatch(setAppErrorAC({ error: error.response?.data?.errors?.[0]?.detail || error.message }))
           dispatch(setAppStatusAC({ status: "failed" }))
           rejectWithValue(null)
         }
