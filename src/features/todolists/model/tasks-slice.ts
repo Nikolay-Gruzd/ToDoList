@@ -22,8 +22,8 @@ export const tasksSlice = createAppSlice({
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { todolistId, tasks }
         } catch (error) {
-          handleServerError(error, dispatch)
           dispatch(setAppStatusAC({ status: "failed" }))
+          handleServerError(error, dispatch)
           rejectWithValue(null)
         }
       },
