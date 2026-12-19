@@ -9,11 +9,25 @@ import FormGroup from "@mui/material/FormGroup"
 import FormLabel from "@mui/material/FormLabel"
 import Grid from "@mui/material/Grid"
 import TextField from "@mui/material/TextField"
+import { useForm } from "react-hook-form"
 
 export const Login = () => {
   const themeMode = useAppSelector(selectChangeThemeMode)
 
   const theme = getTheme(themeMode)
+
+  type LoginInputs = {
+    login: string
+    password: string
+    rememberMe: boolean
+  }
+  const {
+    register,
+    handleSubmit,
+    reset,
+    control,
+    formState: { errors },
+  } = useForm<LoginInputs>({ defaultValues: { login: "", password: "", rememberMe: false } })
 
   return (
     <Grid container sx={{ justifyContent: "center" }}>
