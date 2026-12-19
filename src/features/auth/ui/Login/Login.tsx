@@ -10,6 +10,7 @@ import FormLabel from "@mui/material/FormLabel"
 import Grid from "@mui/material/Grid"
 import TextField from "@mui/material/TextField"
 import { SubmitHandler, useForm } from "react-hook-form"
+import styles from "./Login.module.css"
 
 export const Login = () => {
   const themeMode = useAppSelector(selectChangeThemeMode)
@@ -52,7 +53,19 @@ export const Login = () => {
             <p>APIHub → Trelly API → settings → Basic authentication</p>
           </FormLabel>
           <FormGroup>
-            <TextField label="Login" margin="normal" {...register("login")} />
+            <TextField
+              label="Login"
+              margin="normal"
+              error={!!errors.login}
+              {...register("login", {
+                required: "Login is required",
+                minLength: {
+                  value: 3,
+                  message: "Login must be at least 3 characters long",
+                },
+              })}
+            />
+            {errors.login && <span className={styles.errorMessage}>{errors.login.message}</span>}
             <TextField type="password" label="Password" margin="normal" {...register("password")} />
             <FormControlLabel label="Remember me" control={<Checkbox />} {...register("rememberMe")} />
             <Button type="submit" variant="contained" color="primary">
