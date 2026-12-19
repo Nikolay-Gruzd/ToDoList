@@ -19,7 +19,6 @@ export const App = () => {
         <CssBaseline />
         <Header />
         <Routing />
-        {/*<Main />*/}
         <ErrorSnackbar />
       </div>
     </ThemeProvider>

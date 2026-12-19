@@ -7,7 +7,7 @@ import FormControl from "@mui/material/FormControl"
 import FormControlLabel from "@mui/material/FormControlLabel"
 import FormGroup from "@mui/material/FormGroup"
 import FormLabel from "@mui/material/FormLabel"
-import Grid from "@mui/material/2"
+import Grid from "@mui/material/Grid"
 import TextField from "@mui/material/TextField"
 
 export const Login = () => {
@@ -16,7 +16,7 @@ export const Login = () => {
   const theme = getTheme(themeMode)
 
   return (
-    <Grid container justifyContent={"center"}>
+    <Grid container sx={{ justifyContent: "center" }}>
       <FormControl>
         <FormLabel>
           <p>
