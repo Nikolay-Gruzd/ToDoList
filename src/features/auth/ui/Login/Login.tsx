@@ -1,0 +1,46 @@
+import { selectChangeThemeMode } from "@/app/app-slice"
+import { useAppSelector } from "@/common/hooks"
+import { getTheme } from "@/common/theme"
+import Button from "@mui/material/Button"
+import Checkbox from "@mui/material/Checkbox"
+import FormControl from "@mui/material/FormControl"
+import FormControlLabel from "@mui/material/FormControlLabel"
+import FormGroup from "@mui/material/FormGroup"
+import FormLabel from "@mui/material/FormLabel"
+import Grid from "@mui/material/2"
+import TextField from "@mui/material/TextField"
+
+export const Login = () => {
+  const themeMode = useAppSelector(selectChangeThemeMode)
+
+  const theme = getTheme(themeMode)
+
+  return (
+    <Grid container justifyContent={"center"}>
+      <FormControl>
+        <FormLabel>
+          <p>
+            Login and password are set in
+            <a
+              style={{ color: theme.palette.primary.main, marginLeft: "5px" }}
+              href="https://apihub.it-incubator.io/ru"
+              target="_blank"
+              rel="noreferrer"
+            >
+              APIHub
+            </a>
+          </p>
+          <p>APIHub → Trelly API → settings → Basic authentication</p>
+        </FormLabel>
+        <FormGroup>
+          <TextField label="Login" margin="normal" />
+          <TextField type="password" label="Password" margin="normal" />
+          <FormControlLabel label="Remember me" control={<Checkbox />} />
+          <Button type="submit" variant="contained" color="primary">
+            Login
+          </Button>
+        </FormGroup>
+      </FormControl>
+    </Grid>
+  )
+}
