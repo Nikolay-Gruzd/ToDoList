@@ -47,9 +47,9 @@ export const Login = () => {
           <p>APIHub → Trelly API → settings → Basic authentication</p>
         </FormLabel>
         <FormGroup>
-          <TextField label="Login" margin="normal" />
-          <TextField type="password" label="Password" margin="normal" />
-          <FormControlLabel label="Remember me" control={<Checkbox />} />
+          <TextField label="Login" margin="normal" {...register("login")} />
+          <TextField type="password" label="Password" margin="normal" {...register("password")} />
+          <FormControlLabel label="Remember me" control={<Checkbox />} {...register("rememberMe")} />
           <Button type="submit" variant="contained" color="primary">
             Login
           </Button>
