@@ -11,24 +11,24 @@ import Grid from "@mui/material/Grid"
 import TextField from "@mui/material/TextField"
 import { Controller, SubmitHandler, useForm } from "react-hook-form"
 import styles from "./Login.module.css"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { LoginInputs, loginSchema } from "@/features/auth/lib/schemas"
 
 export const Login = () => {
   const themeMode = useAppSelector(selectChangeThemeMode)
 
   const theme = getTheme(themeMode)
 
-  type LoginInputs = {
-    login: string
-    password: string
-    rememberMe: boolean
-  }
   const {
     register,
     handleSubmit,
     reset,
     control,
     formState: { errors },
-  } = useForm<LoginInputs>({ defaultValues: { login: "", password: "", rememberMe: false } })
+  } = useForm<LoginInputs>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { login: "", password: "", rememberMe: false },
+  })
 
   const onSubmit: SubmitHandler<LoginInputs> = (data) => {
     console.log(data)
@@ -54,18 +54,7 @@ export const Login = () => {
             <p>APIHub → Trelly API → settings → Basic authentication</p>
           </FormLabel>
           <FormGroup>
-            <TextField
-              label="Login"
-              margin="normal"
-              error={!!errors.login}
-              {...register("login", {
-                required: "Login is required",
-                minLength: {
-                  value: 3,
-                  message: "Login must be at least 3 characters long",
-                },
-              })}
-            />
+            <TextField label="Login" margin="normal" error={!!errors.login} {...register("login")} />
             {errors.login && <span className={styles.errorMessage}>{errors.login.message}</span>}
             <TextField type="password" label="Password" margin="normal" {...register("password")} />
             <FormControlLabel
