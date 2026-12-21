@@ -15,13 +15,13 @@ export const domainTasksSchema = z.object({
   id: z.string(),
   todolistId: z.string(),
   title: z.string(),
-  addedAt: z.string(),
+  addedAt: z.iso.datetime(),
   order: z.int(), // number
   status: z.enum(TaskStatus),
   priority: z.enum(TaskPriority),
-  startDate: z.string().nullable(), // string | null
-  deadline: z.string().nullable(), // string | null
-  updatedAt: z.string(),
+  startDate: z.iso.datetime().nullable(), // string | null
+  deadline: z.iso.datetime().nullable(), // string | null
+  updatedAt: z.iso.datetime(),
 })
 
 export type DomainTask = z.infer<typeof domainTasksSchema>
