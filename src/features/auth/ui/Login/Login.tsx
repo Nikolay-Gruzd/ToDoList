@@ -56,7 +56,14 @@ export const Login = () => {
           <FormGroup>
             <TextField label="Login" margin="normal" error={!!errors.login} {...register("login")} />
             {errors.login && <span className={styles.errorMessage}>{errors.login.message}</span>}
-            <TextField type="password" label="Password" margin="normal" {...register("password")} />
+            <TextField
+              type="password"
+              label="Password"
+              margin="normal"
+              error={!!errors.password}
+              {...register("password")}
+            />
+            {errors.password && <span className={styles.errorMessage}>{errors.password.message}</span>}
             <FormControlLabel
               label="Remember me"
               control={
