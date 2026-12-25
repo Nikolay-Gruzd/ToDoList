@@ -23,7 +23,7 @@ export const Login = () => {
     handleSubmit,
     reset,
     control,
-    formState: { errors },
+    // formState: { errors },
   } = useForm<LoginInputs>({
     resolver: zodResolver(loginSchema),
     defaultValues: { login: "", password: "", rememberMe: false },

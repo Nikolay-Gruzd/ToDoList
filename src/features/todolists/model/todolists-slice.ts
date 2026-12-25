@@ -1,4 +1,4 @@
-import { Todolist } from "@/features/todolists/api/todolistsApi.types.ts"
+import { Todolist, todolistsSchema } from "@/features/todolists/api/todolistsApi.types.ts"
 import { todolistsApi } from "@/features/todolists/api/todolistsApi.ts"
 import { createAppSlice, handleServerError } from "@/common/utils"
 import { setAppStatusAC } from "@/app/app-slice.ts"
@@ -37,6 +37,7 @@ export const todolistsSlice = createAppSlice({
         try {
           dispatch(setAppStatusAC({ status: "loading" }))
           const todolists = await todolistsApi.getTodolists()
+          todolistsSchema.array().parse(todolists)
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { todolists }
         } catch (error) {
