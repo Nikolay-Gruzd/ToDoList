@@ -20,7 +20,6 @@ export const Login = () => {
   const theme = getTheme(themeMode)
 
   const {
-    register,
     handleSubmit,
     reset,
     control,
