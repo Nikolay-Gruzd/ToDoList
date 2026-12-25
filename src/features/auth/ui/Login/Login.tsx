@@ -54,16 +54,26 @@ export const Login = () => {
             <p>APIHub → Trelly API → settings → Basic authentication</p>
           </FormLabel>
           <FormGroup>
-            <TextField label="Login" margin="normal" error={!!errors.login} {...register("login")} />
-            {errors.login && <span className={styles.errorMessage}>{errors.login.message}</span>}
-            <TextField
-              type="password"
-              label="Password"
-              margin="normal"
-              error={!!errors.password}
-              {...register("password")}
+            <Controller
+              name={"login"}
+              control={control}
+              render={({ field, fieldState }) => (
+                <>
+                  <TextField {...field} label="Login" margin="normal" error={!!fieldState.error} />
+                  {fieldState.error && <span className={styles.errorMessage}>{fieldState.error.message}</span>}
+                </>
+              )}
             />
-            {errors.password && <span className={styles.errorMessage}>{errors.password.message}</span>}
+            <Controller
+              name={"password"}
+              control={control}
+              render={({ field, fieldState }) => (
+                <>
+                  <TextField {...field} type="password" label="Password" margin="normal" error={!!fieldState.error} />
+                  {fieldState.error && <span className={styles.errorMessage}>{fieldState.error.message}</span>}
+                </>
+              )}
+            />
             <FormControlLabel
               label="Remember me"
               control={
